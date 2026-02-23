@@ -1,9 +1,9 @@
-// get random number from 0 to 2
+// generate random number from 0 to 2
 function randomNumber() {
     return Math.floor(Math.random() * 3);
 }
 
-// get string value depending on randomNumber
+// generate string value depending on randomNumber
 function getComputerChoice() {
     switch (randomNumber()) {
         case 0:
@@ -15,4 +15,10 @@ function getComputerChoice() {
     }
 }
 
+// get user input
+function getHumanChoice(){
+    return prompt("Enter 'rock', 'paper' or 'scissors'")
+}
+
 console.log(getComputerChoice());
+console.log(getHumanChoice());
