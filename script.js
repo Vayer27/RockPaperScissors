@@ -20,5 +20,9 @@ function getHumanChoice(){
     return prompt("Enter 'rock', 'paper' or 'scissors'")
 }
 
+// keep track of the scores
+let humanScore = 0;
+let computerScore = 0;
+
 console.log(getComputerChoice());
 console.log(getHumanChoice());
