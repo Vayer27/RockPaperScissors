@@ -21,9 +21,14 @@ function getHumanChoice() {
 }
 
 // choose the round winner
-function playRound(humanChoice, computerChoice) {
+function playRound() {
+
+    const computerChoice = getComputerChoice();
+    const humanChoice = getHumanChoice();
+
     if (humanChoice === computerChoice) {
-        message();
+        console.log("It's a Tie!");
+        playRound(humanChoice, computerChoice);
     } else {
         switch (humanChoice) {
             case "rock":
@@ -49,29 +54,33 @@ function playRound(humanChoice, computerChoice) {
                 break;
         }
     }
-    console.log(humanChoice + computerChoice);
 }
 
 // win/loose message
-function message(win, first, second) {
+function message(win, humanChoice, computerChoice) {
     if (win) {
-        console.log("You Win! " + first + " beats " + second);
+        console.log("You Win! " + humanChoice + " beats " + computerChoice);
         humanScore++;
     } else if (win === false) {
-        console.log("You Loose! " + second + " beats " + first);
+        console.log("You Loose! " + computerChoice + " beats " + humanChoice);
         computerScore++;
-    } else {
-        console.log("It's a Tie!");
     }
 }
 
-// keep track of the scores
 let computerScore = 0;
 let humanScore = 0;
 
-// save the choices made
-const computerChoice = getComputerChoice();
-const humanChoice = getHumanChoice();
+// play 5 rounds of the game
+function playGame() {
 
-// play a round
-playRound(humanChoice, computerChoice);
+    playRound();
+    playRound();
+    playRound();
+    playRound();
+    playRound();
+
+    console.log("Scores: " + humanScore + " you. " + computerScore + " computer.")
+}
+
+// start the game
+playGame();
