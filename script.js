@@ -15,20 +15,15 @@ function getComputerChoice() {
     }
 }
 
-// get user input, case-insensitive
-function getHumanChoice() {
-    return prompt("Enter 'rock', 'paper' or 'scissors'").toLocaleLowerCase();
-}
-
 // choose the round winner
-function playRound() {
+function playRound(humanChoice) {
 
     const computerChoice = getComputerChoice();
-    const humanChoice = getHumanChoice();
+    // const humanChoice = getHumanChoice();
 
     if (humanChoice === computerChoice) {
-        console.log("It's a Tie!");
-        playRound(humanChoice, computerChoice);
+        messageSelection.textContent = "It's a Tie!";
+        // playRound(humanChoice, computerChoice);
     } else {
         switch (humanChoice) {
             case "rock":
@@ -59,28 +54,34 @@ function playRound() {
 // win/loose message
 function message(win, humanChoice, computerChoice) {
     if (win) {
-        console.log("You Win! " + humanChoice + " beats " + computerChoice);
+        messageSelection.textContent = "You Win! " + humanChoice + " beats " + computerChoice;
         humanScore++;
     } else if (win === false) {
-        console.log("You Loose! " + computerChoice + " beats " + humanChoice);
+        messageSelection.textContent = "You Loose! " + computerChoice + " beats " + humanChoice;
         computerScore++;
     }
+
+    if (computerScore == 5) {
+        winnerMessage.textContent = "End of the Game. You Loose!";
+    } else if (humanScore == 5) {
+        winnerMessage.textContent = "End of the Game. You Win!";
+    }
+    messageSelection.appendChild(winnerMessage);
 }
 
 let computerScore = 0;
 let humanScore = 0;
 
-// play 5 rounds of the game
-function playGame() {
+const playSelection = document.querySelector("#play");
+const messageSelection = document.querySelector("#message");
+const scoreSelection = document.querySelector("#score");
 
-    playRound();
-    playRound();
-    playRound();
-    playRound();
-    playRound();
+const winnerMessage = document.createElement('div');
 
-    console.log("Scores: " + humanScore + " you. " + computerScore + " computer.")
+playSelection.addEventListener('click', (event) => {
+    if (computerScore < 5 && humanScore < 5) {
+        playRound(event.target.id);
+        scoreSelection.textContent = "Scores: " + humanScore + " you. " + computerScore + " computer.";
+    }
 }
-
-// start the game
-playGame();
+);
